@@ -28,18 +28,18 @@ const InputForm = ({ value, setValue, format, setFormat }) => {
     <div className="space-y-6">
       {/* Format Selector */}
       <div>
-        <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+        <label className="block text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">
           Barcode Format
         </label>
-        <div className="flex flex-wrap gap-2 p-1 bg-slate-100 rounded-xl">
+        <div className="flex flex-wrap gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
           {formats.map((f) => (
             <button
               key={f.value}
               onClick={() => setFormat(f.value)}
               className={`flex-1 py-1.5 px-3 text-sm font-medium rounded-lg transition-all duration-200 ${
                 format === f.value
-                  ? 'bg-white text-slate-800 shadow-sm'
-                  : 'text-slate-500 hover:text-slate-700'
+                  ? 'bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-sm'
+                  : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
               }`}
             >
               {f.label}
@@ -50,7 +50,7 @@ const InputForm = ({ value, setValue, format, setFormat }) => {
 
       {/* Input Field */}
       <div>
-        <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+        <label className="block text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">
           Value to Encode
         </label>
         <input
@@ -58,9 +58,10 @@ const InputForm = ({ value, setValue, format, setFormat }) => {
           value={value}
           onChange={handleInputChange}
           placeholder="Enter value..."
-          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-200 focus:border-slate-300 transition-all font-mono text-slate-700 placeholder:text-slate-300"
+          className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-200 dark:focus:ring-slate-700 focus:border-slate-300 dark:focus:border-slate-600 transition-all font-mono text-slate-700 dark:text-slate-200 placeholder:text-slate-300 dark:placeholder:text-slate-600"
         />
-        <p className="mt-2 text-[10px] text-slate-400">
+        <p className="mt-2 text-[10px] text-slate-400 dark:text-slate-500">
+
           {format === 'CODE39' && 'Supports uppercase A-Z, 0-9, and symbols - . $ / + % SPACE'}
           {(format === 'EAN13' || format === 'UPC') && 'Numeric digits only'}
           {format === 'CODE128' && 'Supports all ASCII characters'}

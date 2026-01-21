@@ -45,7 +45,7 @@ const BarcodeCard = ({ value, format, isValid }) => {
     <div className="flex flex-col items-center">
       <div
         ref={containerRef}
-        className={`bg-white p-8 rounded-2xl flex items-center justify-center min-h-[220px] transition-all duration-500 ${
+        className={`bg-white dark:bg-white/95 p-8 rounded-2xl flex items-center justify-center min-h-[220px] transition-all duration-500 shadow-inner ${
           isValid ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
         }`}
       >
@@ -54,7 +54,7 @@ const BarcodeCard = ({ value, format, isValid }) => {
             value={value}
             format={format}
             background="transparent"
-            lineColor="#334155"
+            lineColor="#0f172a" /* Slate 900 for high contrast */
             width={2}
             height={100}
             displayValue={true}
@@ -68,7 +68,7 @@ const BarcodeCard = ({ value, format, isValid }) => {
       <button
         onClick={handleDownload}
         disabled={!isValid}
-        className="mt-8 flex items-center gap-2 px-6 py-2.5 bg-slate-800 text-white rounded-full font-medium shadow-lg hover:bg-slate-700 active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition-all duration-200"
+        className="mt-8 flex items-center gap-2 px-6 py-2.5 bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 rounded-full font-medium shadow-lg hover:bg-slate-700 dark:hover:bg-white active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition-all duration-200"
       >
         <Download size={18} />
         Download PNG

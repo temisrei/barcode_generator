@@ -1,16 +1,68 @@
-# React + Vite
+# CleanBar - 極簡 React 條碼產生器
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CleanBar 是一款追求「極致簡約」美學的條碼產生器，採用 React 與 Tailwind CSS 4 打造。它提供直觀的驗證機制與準確的錯誤提示，確保您生成的條碼符合各項國際標準。
 
-Currently, two official plugins are available:
+## 🚀 特色功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **極簡美學**：採用 Apple 風格的介面設計，專注於內容，減少干擾。
+- **多格式支援**：支援 `CODE39` (台灣超商標準)、`CODE128`、`EAN-13` 及 `UPC`。
+- **智能驗證**：即時檢查輸入值是否符合格式規範（例如 EAN-13 必須為 12 或 13 位數字）。
+- **高品質下載**：一鍵將 SVG 條碼轉換為高品質 PNG 圖片。
+- **隨打即看**：自動處理格式需求（如 CODE39 自動轉大寫），提供流暢的輸入體驗。
 
-## React Compiler
+## 🛠️ 技術棧
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **框架**：React (Vite)
+- **樣式**：Tailwind CSS 4
+- **條碼引擎**：`react-barcode` (基於 JsBarcode)
+- **圖示**：`lucide-react`
 
-## Expanding the ESLint configuration
+## 📦 如何安裝與執行
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. 下載專案
+
+您可以透過 Git 複製此專案：
+
+```bash
+git clone <repository-url>
+cd barcode_generator
+```
+
+### 2. 安裝依賴
+
+請確保您的電腦已安裝 [Node.js](https://nodejs.org/)。
+
+```bash
+npm install
+```
+
+### 3. 本地開發
+
+啟動開發伺服器，並在瀏覽器查看結果：
+
+```bash
+npm run dev
+```
+
+### 4. 專案建置 (Build)
+
+產生可用於正式環境的靜態檔案：
+
+```bash
+npm run build
+```
+
+建置後的檔案將儲存在 `dist` 資料夾中。
+
+## 💡 如何使用
+
+1. **選擇格式**：在頂部的切換按鈕中選擇您需要的條碼格式。
+2. **輸入數值**：在輸入框輸入您想編碼的內容。
+   - 若選擇 `EAN-13` 或 `UPC`，系統會自動過濾非數字字元。
+   - 若選擇 `CODE39`，系統會自動將英文轉為大寫。
+3. **確認驗證**：若輸入不符合格式要求（例如長度不對），系統會顯示明顯的提示資訊。
+4. **下載條碼**：當條碼正確顯示後，點擊底部的「Download PNG」按鈕即可儲存圖片。
+
+---
+
+Built with ❤️ by Antigravity
